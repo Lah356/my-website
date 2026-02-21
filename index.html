@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lahcen Oali - Web Developer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Lahcen Oali</div>
+        <ul class="nav-links">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+        <div class="burger">
+            <div></div><div></div><div></div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <h1>Lahcen Oali</h1>
+        <h2>Web Developer</h2>
+        <a href="#projects" class="btn">See My Work</a>
+    </header>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+        <h2 class="section-title">My Projects</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="1.jpg" alt="Project 1">
+                <h3>Project 1</h3>
+                <p>loading page N1.</p><br>
+                <a href="dow.html?id=1" class="btn">Go</a>
+            </div>
+            <div class="card">
+                <img src="2.jpg" alt="Project 2">
+                <h3>Project 2</h3>
+                <p>Landing page N2.</p><br>
+                <a href="dow.html?id=2" class="btn">Go</a>
+            </div>
+            <div class="card">
+                <img src="3.jpg" alt="Project 3">
+                <h3>Proje ct 3</h3>
+                <p>loading page N3.</p><br>
+                <a href="dow.html?id=3" class="btn">Go</a>
+            </div>
+            <div class="card">
+                <img src="qr code.jpg" alt="projet 4">
+                <h3>Project 4</h3>
+                <p>Qr Code Social media</p><br>
+                <a href="dow.html?id=qrcode" class="btn">Go</a>
+ 
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section alt">
+        <h2 class="section-title">About Me</h2>
+        <p class="about-text">
+            Hi, I'm <strong>Lahcen Oali</strong>, a passionate <strong>Web Developer</strong> who creates modern, interactive, 
+            and responsive websites. I continuously learn new skills and build real projects to level up every day.
+        </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+            <div class="skill"><i class="fab fa-html5"></i> HTML</div>
+            <div class="skill"><i class="fab fa-css3-alt"></i> CSS</div>
+            <div class="skill"><i class="fab fa-js-square"></i> JavaScript</div>
+            <div class="skill"><i class="fas fa-mobile-alt"></i> Responsive</div>
+            <div class="skill"><i class="fab fa-github"></i> Git / GitHub</div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section alt">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="center">
+            <a class="btn black" href="mailto:lahcen@example.com">Send Email</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Lahcen Oali. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('nav-active');
+            burger.classList.toggle('toggle');
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>

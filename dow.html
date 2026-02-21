@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <style>
+        body {
+            font-family: Poppins, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .project-container {
+            background: #fff;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .project-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .project-title {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .btn-area {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background: #001f54;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background: #004aad;
+        }
+    </style>
+</head>
+<body>
+
+<div class="project-container">
+    <img id="projectImage" class="project-image" src="" alt="Project Image">
+    <h2 id="projectTitle" class="project-title"></h2>
+    <p id="projectDesc" class="project-desc"></p>
+
+    <div class="btn-area">
+        <a id="projectDownload" class="btn" href="#">تحميل المشروع</a>
+        <a href="index.html" class="btn">⬅ رجوع</a>
+    </div>
+</div>
+
+<script>
+    // قراءة ID من الرابط
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    // Object فيه جميع المشاريع
+    const projects = {
+        1: { img: "1.jpg", title: "Project 1", desc: "Loading page N1", link: "1.jpg" },
+        2: { img: "2.jpg", title: "Project 2", desc: "Landing page N2", link: "2.jpg" },
+        3: { img: "3.jpg", title: "Project 3", desc: "My new project", link: "3.jpg" },
+        4: { img: "qr code.jpg", title: "Project 4", desc: "Qr Code Social media", link: "qr code.jpg" }
+    };
+
+    // تعمر الصفحة بالمشروع المختار
+    if(projects[id]){
+        document.getElementById("projectImage").src = projects[id].img;
+        document.getElementById("projectTitle").textContent = projects[id].title;
+        document.getElementById("projectDesc").textContent = projects[id].desc;
+        document.getElementById("projectDownload").href = projects[id].link;
+    } else {
+        document.getElementById("projectTitle").textContent = "Project not found";
+        document.getElementById("projectDesc").textContent = "";
+        document.getElementById("projectImage").style.display = "none";
+        document.getElementById("projectDownload").style.display = "none";
+        console.log("Project not found");
+    }
+</script>
+
+</body>
+</html>
